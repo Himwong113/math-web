@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import GameLayout from './GameLayout';
+import WhiteBoard from './WhiteBoard';
 import './EquationQuiz.css';
 
 export default function IntegerEquation({ onComplete, onBack }) {
@@ -95,6 +96,7 @@ export default function IntegerEquation({ onComplete, onBack }) {
           <div className="equation-feedback">
             {feedback === 'correct' ? '✓' : feedback === 'wrong' ? '✗' : ''}
           </div>
+          <WhiteBoard resetKey={questionCount} />
         </>
       )}
     </GameLayout>

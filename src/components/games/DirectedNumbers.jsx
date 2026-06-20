@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import GameLayout from './GameLayout';
+import WhiteBoard from './WhiteBoard';
 import './DirectedNumbers.css';
 
 function rand(min, max) {
@@ -235,6 +236,7 @@ export default function DirectedNumbers({ onComplete, onBack }) {
               </div>
             </>
           )}
+          <WhiteBoard resetKey={questionCount} />
         </>
       )}
     </GameLayout>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import GameLayout from './GameLayout';
+import WhiteBoard from './WhiteBoard';
 import './MultiplicationQuiz.css';
 
 function shuffle(arr) {
@@ -100,6 +101,7 @@ export default function MultiplicationQuiz({ onComplete, onBack }) {
               );
             })}
           </div>
+          <WhiteBoard resetKey={questionCount} />
         </>
       )}
     </GameLayout>

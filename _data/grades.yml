@@ -78,6 +78,7 @@
       title: "Laws of Integral Indices"
       difficulty: medium
       tags: ["indices", "powers"]
+      component: "IndicesQuiz"
     - slug: polynomials
       title: "Polynomials"
       difficulty: medium

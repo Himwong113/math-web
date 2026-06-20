@@ -2,6 +2,14 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+
+## Code maintenance
+please follow these guidelines when modifying or adding code:
+- **Consistency**: Follow the existing code style and patterns. For example, if a component is a function component, continue using that style for new components.
+- **Simplicity**: Keep code simple and focused. Avoid over-engineering or adding unnecessary abstractions.
+- **Documentation**: Add comments where necessary to explain complex logic or decisions.
+- **Dependency Injection**: Prefer dependency injection over hard-coded dependencies to improve testability and flexibility.
+- **line limits**: Aim to keep lines under 80 characters for better readability, especially in code snippets. within 600 liunes
 ## Project overview
 
 React SPA for primary-school math practice, styled like a LeetCode problemset.

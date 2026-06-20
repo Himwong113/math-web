@@ -7,6 +7,7 @@ import TicTacToe from '../components/games/TicTacToe';
 import IntegerEquation from '../components/games/IntegerEquation';
 import RationalEquation from '../components/games/RationalEquation';
 import DirectedNumbers from '../components/games/DirectedNumbers';
+import IndicesQuiz from '../components/games/IndicesQuiz';
 
 const componentMap = {
   MultiplicationQuiz,
@@ -17,6 +18,7 @@ const componentMap = {
   IntegerEquation,
   RationalEquation,
   DirectedNumbers,
+  IndicesQuiz,
 };
 
 export default function ActivityPage() {

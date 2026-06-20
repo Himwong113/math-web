@@ -1,0 +1,23 @@
+.indices-question {
+  font-size: 1.8rem;
+  margin: 1.5rem 0;
+  color: var(--text-primary);
+  min-height: 3rem;
+}
+
+.indices-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.indices-option {
+  font-size: 1.4rem;
+  padding: 1rem 0.5rem;
+}
+
+.indices-power sup {
+  margin-left: 0.05em;
+}

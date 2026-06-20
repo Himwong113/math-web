@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import GameLayout from './GameLayout';
+import WhiteBoard from './WhiteBoard';
 import './MultiplicationQuiz.css';
 
 function shuffle(arr) {
@@ -133,6 +134,7 @@ export default function TimedMultiplication({ title, timerSeconds, onComplete, o
               );
             })}
           </div>
+          <WhiteBoard resetKey={questionCount} />
         </>
       )}
     </GameLayout>
