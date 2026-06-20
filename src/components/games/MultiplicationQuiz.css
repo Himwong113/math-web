@@ -1,0 +1,78 @@
+.lives-bar {
+  font-size: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.life.lost {
+  opacity: 0.2;
+  filter: grayscale(1);
+}
+
+.game-counter, .game-score, .game-timer {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: 0.25rem 0;
+}
+
+.game-question {
+  font-size: 1.5rem;
+  margin: 1.5rem 0;
+  color: var(--text-primary);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.option-btn {
+  padding: 1rem;
+  font-size: 1.2rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  transition: background 0.2s;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: var(--border-color);
+}
+
+.option-btn.correct {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: white;
+}
+
+.option-btn.wrong {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: white;
+}
+
+.option-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.game-over {
+  margin-top: 2rem;
+}
+
+.game-over button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--accent-green);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 1rem;
+}
+
+.game-over button:hover {
+  background: var(--accent-green-hover);
+}
