@@ -3,5 +3,119 @@
   topics:
     - slug: counting
       title: "Counting & Numbers"
+      difficulty: easy
+      tags: ["numbers", "counting"]
     - slug: shapes
       title: "Shapes"
+      difficulty: easy
+      tags: ["geometry"]
+- id: p2
+  title: "Primary 2"
+  topics:
+    - slug: multiplication
+      title: "1-Digit Multiplication"
+      difficulty: easy
+      tags: ["multiplication", "arithmetic"]
+      component: "MultiplicationQuiz"
+    - slug: multiplication-easy
+      title: "Multiplication (Easy)"
+      difficulty: easy
+      tags: ["multiplication", "timed"]
+      component: "MultiplicationEasy"
+      timer: 15
+    - slug: multiplication-pro
+      title: "Multiplication (Pro)"
+      difficulty: medium
+      tags: ["multiplication", "timed"]
+      component: "MultiplicationPro"
+      timer: 7
+    - slug: multiplication-god
+      title: "Multiplication (God)"
+      difficulty: hard
+      tags: ["multiplication", "timed"]
+      component: "MultiplicationGod"
+      timer: 3
+    - slug: tictactoe
+      title: "Tic-Tac-Toe vs Computer"
+      difficulty: easy
+      tags: ["game", "logic"]
+      component: "TicTacToe"
+- id: p3
+  title: "Primary 3"
+  topics: []
+- id: p4
+  title: "Primary 4"
+  topics: []
+- id: p5
+  title: "Primary 5"
+  topics:
+    - slug: integer-equation
+      title: "Integer Equation Quiz"
+      difficulty: medium
+      tags: ["equations", "algebra"]
+      component: "IntegerEquation"
+- id: p6
+  title: "Primary 6"
+  topics:
+    - slug: rational-equation
+      title: "Rational Equation Quiz"
+      difficulty: hard
+      tags: ["equations", "fractions", "algebra"]
+      component: "RationalEquation"
+- id: s1
+  title: "Secondary 1"
+  topics:
+    - slug: directed-numbers
+      title: "Directed Numbers"
+      difficulty: easy
+      tags: ["numbers", "integers"]
+      component: "DirectedNumbers"
+    - slug: algebraic-expressions-equations
+      title: "Algebraic Expressions & Equations"
+      difficulty: medium
+      tags: ["algebra", "equations"]
+    - slug: laws-of-indices
+      title: "Laws of Integral Indices"
+      difficulty: medium
+      tags: ["indices", "powers"]
+      component: "IndicesQuiz"
+    - slug: polynomials
+      title: "Polynomials"
+      difficulty: medium
+      tags: ["algebra", "polynomials"]
+    - slug: using-percentages
+      title: "Using Percentages"
+      difficulty: easy
+      tags: ["percentages"]
+    - slug: approximate-values-estimation
+      title: "Approximate Values & Estimation"
+      difficulty: easy
+      tags: ["estimation", "rounding"]
+    - slug: introduction-to-geometry
+      title: "Introduction to Geometry"
+      difficulty: easy
+      tags: ["geometry"]
+    - slug: symmetry-and-transformation
+      title: "Symmetry and Transformation"
+      difficulty: easy
+      tags: ["geometry", "symmetry"]
+    - slug: congruence-and-similarity
+      title: "Congruence and Similarity"
+      difficulty: medium
+      tags: ["geometry", "similarity"]
+    - slug: estimation-in-measurements
+      title: "Estimation in Measurements"
+      difficulty: easy
+      tags: ["measurement", "estimation"]
+    - slug: area-and-volume
+      title: "Area and Volume"
+      difficulty: medium
+      tags: ["measurement", "area", "volume"]
+    - slug: introduction-to-coordinates
+      title: "Introduction to Coordinates"
+      difficulty: easy
+      tags: ["coordinates"]
+    - slug: introduction-to-statistics
+      title: "Introduction to Statistics"
+      difficulty: easy
+      tags: ["statistics"]

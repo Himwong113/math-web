@@ -1,0 +1,128 @@
+.problemset-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.problemset-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.stats {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.filter-tags {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.difficulty-tag {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.difficulty-tag.active {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.difficulty-tag.easy.active { border-color: var(--difficulty-easy); color: var(--difficulty-easy); }
+.difficulty-tag.medium.active { border-color: var(--difficulty-medium); color: var(--difficulty-medium); }
+.difficulty-tag.hard.active { border-color: var(--difficulty-hard); color: var(--difficulty-hard); }
+
+.problem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.problem-table th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.problem-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.problem-table tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.problem-table tr.completed td {
+  color: var(--text-secondary);
+}
+
+.status-cell {
+  color: var(--difficulty-easy);
+  font-weight: 700;
+  text-align: center;
+}
+
+.problem-link {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.problem-link:hover {
+  color: var(--accent-blue);
+}
+
+.difficulty-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.difficulty-badge.easy { background: rgba(0, 184, 163, 0.15); color: var(--difficulty-easy); }
+.difficulty-badge.medium { background: rgba(255, 192, 30, 0.15); color: var(--difficulty-medium); }
+.difficulty-badge.hard { background: rgba(255, 55, 95, 0.15); color: var(--difficulty-hard); }
+
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  margin: 0 0.2rem;
+  background-color: var(--bg-tertiary);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}

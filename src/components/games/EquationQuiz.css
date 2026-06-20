@@ -1,0 +1,47 @@
+.equation-question {
+  font-size: 1.5rem;
+  margin: 1.5rem 0;
+  color: var(--text-primary);
+}
+
+.equation-input-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.equation-input {
+  width: 4rem;
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  text-align: center;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+}
+
+.equation-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.equation-submit {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  background: var(--accent-green);
+  border: none;
+  border-radius: 6px;
+  color: white;
+}
+
+.equation-submit:hover {
+  background: var(--accent-green-hover);
+}
+
+.equation-feedback {
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
+  min-height: 1.5rem;
+}
