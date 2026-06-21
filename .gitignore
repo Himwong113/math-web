@@ -26,3 +26,16 @@ reference/
 
 # Copilot instructions (local only)
 .github/copilot-instructions.md
+
+# Test coverage
+coverage/
+
+# Vite / build caches
+.vite/
+*.cache
+
+# Misc OS / editor droppings
+Thumbs.db
+*.swp
+*.swo
+*~

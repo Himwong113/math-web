@@ -1,0 +1,20 @@
+services:
+  app:
+    container_name: primary-math-learning
+    build: .
+    image: primary-math-learning:latest
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+
+  tunnel:
+    container_name: primary-math-learning-cloudflared
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-${CLOUDFLARE_TUNNEL_TOKEN:-${CLOUDFLARE_API_TOKEN}}}
+    command: tunnel --no-autoupdate run
+    depends_on:
+      - app
