@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import GameLayout from './GameLayout';
 import WhiteBoard from './WhiteBoard';
+import { generateDirectedNumbersPDF } from '../../utils/pdfGenerator';
 import './DirectedNumbers.css';
 
 function rand(min, max) {
@@ -177,7 +178,19 @@ export default function DirectedNumbers({ onComplete, onBack }) {
   }, [feedback, gameOver, loadQuestion]);
 
   return (
-    <GameLayout title="Directed Numbers" onBack={onBack}>
+    <GameLayout
+      title="Directed Numbers"
+      onBack={onBack}
+      extraActions={
+        <button
+          className="export-pdf-btn"
+          onClick={() => generateDirectedNumbersPDF()}
+          title="Export 100 questions as PDF"
+        >
+          📄 Export PDF
+        </button>
+      }
+    >
       <div className="lives-bar">
         {[0, 1, 2].map(i => (
           <span key={i} className={`life ${i >= lives ? 'lost' : ''}`}>❤️</span>

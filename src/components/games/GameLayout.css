@@ -17,6 +17,12 @@
   font-size: 1.25rem;
 }
 
+.game-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .back-btn {
   padding: 0.4rem 0.8rem;
   background: var(--bg-tertiary);

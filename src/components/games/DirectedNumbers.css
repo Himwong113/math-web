@@ -1,3 +1,23 @@
+.export-pdf-btn {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.export-pdf-btn:hover:not(:disabled) {
+  background: var(--border-color);
+}
+
+.export-pdf-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .directed-question {
   font-size: 1.5rem;
   margin: 1.5rem 0;
