@@ -45,7 +45,7 @@ function makeMulDiv() {
   if (isMul) {
     const a = rand(-12, 12);
     const b = rand(-12, 12);
-    return { type: 'arithmetic', text: `${signed(a)} × ${signed(b)} = ?`, correct: a * b };
+    return { type: 'arithmetic', text: `${signed(a)}${signed(b)} = ?`, correct: a * b };
   }
   const b = rand(-12, 12);
   if (b === 0) return makeMulDiv();
