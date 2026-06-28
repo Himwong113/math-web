@@ -33,7 +33,7 @@ function makeSub() {
 function makeMul() {
   const a = rand(-12, 12);
   const b = rand(-12, 12);
-  return { text: `${signed(a)} x ${signed(b)} =`, answer: a * b };
+  return { text: `${signed(a)} × ${signed(b)} =`, answer: a * b };
 }
 
 function makeDiv() {
