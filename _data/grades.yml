@@ -83,6 +83,7 @@
       title: "Polynomials"
       difficulty: medium
       tags: ["algebra", "polynomials"]
+      component: "PolynomialQuiz"
     - slug: using-percentages
       title: "Using Percentages"
       difficulty: easy

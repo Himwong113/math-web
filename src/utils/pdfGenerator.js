@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import { generatePolynomialQuestionSet } from './polynomialQuestions';
 
 /* ---- formatters (same as DirectedNumbers.jsx) ---- */
 
@@ -147,3 +148,205 @@ export function generateDirectedNumbersPDF() {
 
   doc.save('directed-numbers-practice.pdf');
 }
+
+function latexToPlain(latex) {
+  return latex
+    .replace(/\\text\{([^}]*)\}/g, '$1')
+    .replace(/\\times/g, ' x ')
+    .replace(/\\div/g, ' / ')
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '$1/$2')
+    .replace(/\^\{([^{}]+)\}/g, '^$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function readLatexGroup(latex, openIndex) {
+  let depth = 0;
+  for (let i = openIndex; i < latex.length; i++) {
+    if (latex[i] === '{') depth++;
+    if (latex[i] === '}') depth--;
+    if (depth === 0) {
+      return {
+        value: latex.slice(openIndex + 1, i),
+        end: i,
+      };
+    }
+  }
+  return { value: '', end: openIndex };
+}
+
+function tokenizeLatex(latex) {
+  const tokens = [];
+  let i = 0;
+
+  while (i < latex.length) {
+    if (latex.startsWith('\\text{', i)) {
+      const end = latex.indexOf('}', i + 6);
+      tokens.push({ type: 'normal', text: latex.slice(i + 6, end) });
+      i = end + 1;
+      continue;
+    }
+
+    if (latex.startsWith('\\times', i)) {
+      tokens.push({ type: 'normal', text: ' x ' });
+      i += 6;
+      continue;
+    }
+
+    if (latex.startsWith('\\div', i)) {
+      tokens.push({ type: 'normal', text: ' / ' });
+      i += 4;
+      continue;
+    }
+
+    if (latex.startsWith('\\frac{', i)) {
+      const numerator = readLatexGroup(latex, i + 5);
+      const denominator = readLatexGroup(latex, numerator.end + 1);
+      tokens.push({
+        type: 'fraction',
+        numerator: numerator.value,
+        denominator: denominator.value,
+      });
+      i = denominator.end + 1;
+      continue;
+    }
+
+    if (latex.startsWith('^{', i)) {
+      const exponent = readLatexGroup(latex, i + 1);
+      tokens.push({ type: 'sup', text: exponent.value });
+      i = exponent.end + 1;
+      continue;
+    }
+
+    if (latex[i] === '\\') {
+      i++;
+      continue;
+    }
+
+    tokens.push({ type: 'normal', text: latex[i] });
+    i++;
+  }
+
+  return tokens;
+}
+
+function measureLatex(doc, latex, fontSize) {
+  let width = 0;
+  const tokens = tokenizeLatex(latex);
+  for (const token of tokens) {
+    if (token.type === 'fraction') {
+      const numeratorWidth = measureLatex(doc, token.numerator, fontSize * 0.86);
+      const denominatorWidth = measureLatex(doc, token.denominator, fontSize * 0.86);
+      width += Math.max(numeratorWidth, denominatorWidth) + 1.6;
+    } else {
+      doc.setFontSize(token.type === 'sup' ? fontSize * 0.72 : fontSize);
+      width += doc.getTextWidth(token.text);
+    }
+  }
+  return width;
+}
+
+function drawLatexTokens(doc, tokens, x, y, fontSize) {
+  let cursorX = x;
+  for (const token of tokens) {
+    if (token.type === 'fraction') {
+      const fractionFontSize = fontSize * 0.86;
+      const numeratorWidth = measureLatex(doc, token.numerator, fractionFontSize);
+      const denominatorWidth = measureLatex(doc, token.denominator, fractionFontSize);
+      const fractionWidth = Math.max(numeratorWidth, denominatorWidth) + 1.2;
+      const lineY = y - 0.7;
+
+      drawLatexTokens(
+        doc,
+        tokenizeLatex(token.numerator),
+        cursorX + (fractionWidth - numeratorWidth) / 2,
+        lineY - 1.0,
+        fractionFontSize,
+      );
+      doc.setLineWidth(0.15);
+      doc.line(cursorX, lineY, cursorX + fractionWidth, lineY);
+      drawLatexTokens(
+        doc,
+        tokenizeLatex(token.denominator),
+        cursorX + (fractionWidth - denominatorWidth) / 2,
+        lineY + 2.4,
+        fractionFontSize,
+      );
+      cursorX += fractionWidth + 0.4;
+      continue;
+    }
+
+    const isSup = token.type === 'sup';
+    doc.setFontSize(isSup ? fontSize * 0.72 : fontSize);
+    doc.text(token.text, cursorX, isSup ? y - fontSize * 0.16 : y);
+    cursorX += doc.getTextWidth(token.text);
+  }
+}
+
+function drawLatex(doc, latex, x, y, maxWidth, baseFontSize = 7.6) {
+  let fontSize = baseFontSize;
+  while (fontSize > 5.4 && measureLatex(doc, latex, fontSize) > maxWidth) {
+    fontSize -= 0.3;
+  }
+
+  drawLatexTokens(doc, tokenizeLatex(latex), x, y, fontSize);
+}
+
+export function generatePolynomialPDF() {
+  const questions = generatePolynomialQuestionSet(100);
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  doc.setFont('Helvetica');
+
+  const COLS = 5;
+  const ROWS = 20;
+  const marginX = 10;
+  const marginY = 20;
+  const pageW = 210;
+  const pageH = 297;
+  const usableW = pageW - marginX * 2;
+  const usableH = pageH - marginY - 10;
+  const colW = usableW / COLS;
+  const rowH = usableH / ROWS;
+
+  function drawGrid(title, showAnswer) {
+    doc.setFontSize(14);
+    doc.text(title, pageW / 2, 12, { align: 'center' });
+    doc.setDrawColor(180);
+
+    for (let row = 0; row < ROWS; row++) {
+      for (let col = 0; col < COLS; col++) {
+        const idx = row * COLS + col;
+        const x = marginX + col * colW;
+        const y = marginY + row * rowH;
+
+        doc.rect(x, y, colW, rowH);
+
+        if (idx < questions.length) {
+          const question = questions[idx];
+          const prefix = `${idx + 1}) `;
+          const latex = showAnswer ? question.answerLatex : question.promptLatex;
+          const baseline = y + rowH / 2 + 1.6;
+
+          doc.setFontSize(7.6);
+          doc.text(prefix, x + 1.4, baseline);
+          drawLatex(
+            doc,
+            latex,
+            x + 1.4 + doc.getTextWidth(prefix),
+            baseline,
+            colW - doc.getTextWidth(prefix) - 3,
+          );
+        }
+      }
+    }
+  }
+
+  drawGrid('Polynomial Daily Practice', false);
+  doc.addPage();
+  drawGrid('Polynomial Daily Practice - Answers', true);
+
+  doc.save('polynomial-daily-practice.pdf');
+}
+
+export { latexToPlain };

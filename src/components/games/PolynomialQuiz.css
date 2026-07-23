@@ -1,0 +1,74 @@
+.polynomial-topic {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0.2rem 0.65rem;
+  margin-top: 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.polynomial-question {
+  font-size: 1.75rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.polynomial-options-grid {
+  max-width: 560px;
+}
+
+.polynomial-option {
+  min-height: 4rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.poly-math {
+  white-space: normal;
+}
+
+.poly-math sup {
+  margin-left: 0.03em;
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.poly-fraction {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-items: center;
+  margin: 0 0.12em;
+  line-height: 1.05;
+  vertical-align: middle;
+}
+
+.poly-fraction-row {
+  display: block;
+  padding: 0 0.2em;
+}
+
+.poly-fraction-row:first-child {
+  border-bottom: 1px solid currentColor;
+}
+
+@media (max-width: 560px) {
+  .polynomial-options-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .polynomial-question {
+    font-size: 1.35rem;
+  }
+
+  .polynomial-option {
+    font-size: 1.12rem;
+  }
+}
