@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { generatePolynomialQuestionSet } from './polynomialQuestions';
+import { generateAlgebraQuestionSet } from './algebraQuestions';
 
 /* ---- formatters (same as DirectedNumbers.jsx) ---- */
 
@@ -42,7 +43,7 @@ function makeDiv() {
   if (b === 0) return makeDiv();
   const q = rand(-12, 12);
   const a = b * q;
-  return { text: `${signed(a)} / ${signed(b)} =`, answer: q };
+  return { text: `\\frac{${signed(a)}}{${signed(b)}} =`, answer: q };
 }
 
 function makeBracketMul() {
@@ -130,13 +131,21 @@ export function generateDirectedNumbersPDF() {
         if (idx < questions.length) {
           const q = questions[idx];
           const num = idx + 1;
-          const label = showAnswer
-            ? `Q${num}) ${fmt(q.answer)}`
-            : `Q${num}) ${q.text}`;
-          doc.text(label, x + 1.5, y + rowH / 2 + 1.5, {
-            align: 'left',
-            baseline: 'middle',
-          });
+          const prefix = `Q${num}) `;
+          const expression = showAnswer ? fmt(q.answer) : q.text;
+          const baseline = y + rowH / 2 + 1.5;
+          const prefixX = x + 1.5;
+          const expressionX = prefixX + doc.getTextWidth(prefix);
+
+          doc.text(prefix, prefixX, baseline);
+          drawLatex(
+            doc,
+            expression,
+            expressionX,
+            baseline,
+            colW - doc.getTextWidth(prefix) - 3,
+            fontSize,
+          );
         }
       }
     }
@@ -223,6 +232,12 @@ function tokenizeLatex(latex) {
       continue;
     }
 
+    if (latex[i] === '-' || latex[i] === '−') {
+      tokens.push({ type: 'minus' });
+      i++;
+      continue;
+    }
+
     tokens.push({ type: 'normal', text: latex[i] });
     i++;
   }
@@ -238,6 +253,9 @@ function measureLatex(doc, latex, fontSize) {
       const numeratorWidth = measureLatex(doc, token.numerator, fontSize * 0.86);
       const denominatorWidth = measureLatex(doc, token.denominator, fontSize * 0.86);
       width += Math.max(numeratorWidth, denominatorWidth) + 1.6;
+    } else if (token.type === 'minus') {
+      doc.setFontSize(fontSize);
+      width += Math.max(doc.getTextWidth('-') * 1.35, 2.1);
     } else {
       doc.setFontSize(token.type === 'sup' ? fontSize * 0.72 : fontSize);
       width += doc.getTextWidth(token.text);
@@ -276,6 +294,16 @@ function drawLatexTokens(doc, tokens, x, y, fontSize) {
       continue;
     }
 
+    if (token.type === 'minus') {
+      doc.setFontSize(fontSize);
+      const minusWidth = Math.max(doc.getTextWidth('-') * 1.35, 2.1);
+      doc.setLineWidth(0.28);
+      doc.line(cursorX, y - 1.2, cursorX + minusWidth, y - 1.2);
+      doc.setLineWidth(0.15);
+      cursorX += minusWidth + 0.35;
+      continue;
+    }
+
     const isSup = token.type === 'sup';
     doc.setFontSize(isSup ? fontSize * 0.72 : fontSize);
     doc.text(token.text, cursorX, isSup ? y - fontSize * 0.16 : y);
@@ -283,9 +311,9 @@ function drawLatexTokens(doc, tokens, x, y, fontSize) {
   }
 }
 
-function drawLatex(doc, latex, x, y, maxWidth, baseFontSize = 7.6) {
+function drawLatex(doc, latex, x, y, maxWidth, baseFontSize = 7.6, minFontSize = 5.4) {
   let fontSize = baseFontSize;
-  while (fontSize > 5.4 && measureLatex(doc, latex, fontSize) > maxWidth) {
+  while (fontSize > minFontSize && measureLatex(doc, latex, fontSize) > maxWidth) {
     fontSize -= 0.3;
   }
 
@@ -347,6 +375,138 @@ export function generatePolynomialPDF() {
   drawGrid('Polynomial Daily Practice - Answers', true);
 
   doc.save('polynomial-daily-practice.pdf');
+}
+
+export function generateAlgebraPDF() {
+  const questions = generateAlgebraQuestionSet(100);
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  doc.setFont('Helvetica');
+
+  const COLS = 2;
+  const ROWS = 10;
+  const PER_PAGE = COLS * ROWS;
+  const marginX = 10;
+  const marginY = 20;
+  const pageW = 210;
+  const pageH = 297;
+  const usableW = pageW - marginX * 2;
+  const usableH = pageH - marginY - 12;
+  const colW = usableW / COLS;
+  const rowH = usableH / ROWS;
+
+  function safeText(value) {
+    return value.replace(/-/g, '−');
+  }
+
+  function groupedDivisionToLatex(value) {
+    let text = value;
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let close = 0; close < text.length; close += 1) {
+        if (text[close] !== ')') continue;
+        let depth = 0;
+        let open = close;
+        for (; open >= 0; open -= 1) {
+          if (text[open] === ')') depth += 1;
+          if (text[open] === '(') {
+            depth -= 1;
+            if (depth === 0) break;
+          }
+        }
+        if (open < 0) continue;
+        const suffix = text.slice(close + 1).match(/^\s*\/\s*(\d+)/);
+        if (!suffix) continue;
+        const replacement = `\\frac{${text.slice(open + 1, close)}}{${suffix[1]}}`;
+        text = `${text.slice(0, open)}${replacement}${text.slice(close + 1 + suffix[0].length)}`;
+        changed = true;
+        break;
+      }
+    }
+    return text;
+  }
+
+  function equationToLatex(value) {
+    let text = safeText(value);
+    text = groupedDivisionToLatex(text);
+    text = text.replace(/(^|[^0-9])([−-]?\d+)\/(\d+)(?!\w)/g, '$1\\frac{$2}{$3}');
+    return text;
+  }
+
+  function rationalToLatex(value) {
+    if (value.d === 1) return String(value.n);
+    return `\\frac{${value.n}}{${value.d}}`;
+  }
+
+  function terminatingDecimal(value) {
+    if (value.d === 1) return null;
+    let power = 1;
+    let digits = 0;
+    while (power < value.d && digits < 6) {
+      power *= 10;
+      digits += 1;
+    }
+    if (power % value.d !== 0) return null;
+    return (value.n * (power / value.d) / power).toFixed(digits)
+      .replace(/0+$/, '')
+      .replace(/\.$/, '');
+  }
+
+  function drawPage(title, pageIndex, showAnswer) {
+    doc.setFontSize(14);
+    doc.text(title, pageW / 2, 12, { align: 'center' });
+    doc.setFontSize(8);
+    doc.text('Answers: use a decimal or a fraction in simplest form, e.g. 3/4 (accept: 0.75).', pageW / 2, 17, { align: 'center' });
+    doc.setDrawColor(180);
+
+    for (let row = 0; row < ROWS; row++) {
+      for (let col = 0; col < COLS; col++) {
+        const localIndex = row * COLS + col;
+        const index = pageIndex * PER_PAGE + localIndex;
+        const x = marginX + col * colW;
+        const y = marginY + row * rowH;
+        doc.rect(x, y, colW, rowH);
+
+        if (index >= questions.length) continue;
+        const question = questions[index];
+        const prefix = `Q${index + 1}) `;
+        const baseline = y + 9;
+        const fontSize = showAnswer ? 11 : 10;
+        doc.setFontSize(fontSize);
+        doc.text(prefix, x + 3, baseline);
+        const prefixWidth = doc.getTextWidth(prefix);
+        const latex = showAnswer ? `x = ${rationalToLatex(question.answer)}` : equationToLatex(question.prompt);
+        drawLatex(doc, latex, x + 3 + prefixWidth, baseline, colW - prefixWidth - 6, fontSize, 7.5);
+
+        if (showAnswer) {
+          const decimal = terminatingDecimal(question.answer);
+          if (decimal) {
+            const latexWidth = measureLatex(doc, latex, fontSize);
+            doc.setFontSize(7.5);
+            doc.text(`(accept: ${decimal})`, x + 3 + prefixWidth + latexWidth + 2, baseline);
+          }
+        }
+
+        if (!showAnswer) {
+          doc.setDrawColor(205);
+          doc.line(x + 5, y + rowH - 5, x + colW - 5, y + rowH - 5);
+          doc.setDrawColor(180);
+        }
+      }
+    }
+  }
+
+  const pageCount = Math.ceil(questions.length / PER_PAGE);
+  for (let page = 0; page < pageCount; page++) {
+    if (page > 0) doc.addPage();
+    drawPage('S1 Challenging Algebra — Practice', page, false);
+  }
+  for (let page = 0; page < pageCount; page++) {
+    doc.addPage();
+    drawPage('S1 Challenging Algebra — Answer Key', page, true);
+  }
+
+  doc.save('s1-challenging-algebra-practice.pdf');
 }
 
 export { latexToPlain };

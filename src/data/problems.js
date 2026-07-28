@@ -36,7 +36,7 @@ export const grades = [
   },
   { id: 's1', title: 'Secondary 1', topics: [
     { id: 's1-directed-numbers', slug: 'directed-numbers', title: 'Directed Numbers', grade: 'S1', difficulty: 'easy', tags: ['numbers', 'integers'], component: 'DirectedNumbers' },
-    { id: 's1-algebraic-expressions-equations', slug: 'algebraic-expressions-equations', title: 'Algebraic Expressions & Equations', grade: 'S1', difficulty: 'medium', tags: ['algebra', 'equations'], component: null },
+    { id: 's1-algebraic-expressions-equations', slug: 'algebraic-expressions-equations', title: 'Algebraic Expressions & Equations', grade: 'S1', difficulty: 'hard', tags: ['algebra', 'equations'], component: 'AlgebraQuiz' },
     { id: 's1-laws-of-indices', slug: 'laws-of-indices', title: 'Laws of Integral Indices', grade: 'S1', difficulty: 'medium', tags: ['indices', 'powers'], component: 'IndicesQuiz' },
     { id: 's1-polynomials', slug: 'polynomials', title: 'Polynomials', grade: 'S1', difficulty: 'medium', tags: ['algebra', 'polynomials'], component: 'PolynomialQuiz' },
     { id: 's1-using-percentages', slug: 'using-percentages', title: 'Using Percentages', grade: 'S1', difficulty: 'easy', tags: ['percentages'], component: null },

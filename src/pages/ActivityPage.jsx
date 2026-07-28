@@ -9,6 +9,7 @@ import RationalEquation from '../components/games/RationalEquation';
 import DirectedNumbers from '../components/games/DirectedNumbers';
 import IndicesQuiz from '../components/games/IndicesQuiz';
 import PolynomialQuiz from '../components/games/PolynomialQuiz';
+import AlgebraQuiz from '../components/games/AlgebraQuiz';
 
 const componentMap = {
   MultiplicationQuiz,
@@ -21,6 +22,7 @@ const componentMap = {
   DirectedNumbers,
   IndicesQuiz,
   PolynomialQuiz,
+  AlgebraQuiz,
 };
 
 export default function ActivityPage() {

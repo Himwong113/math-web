@@ -45,3 +45,51 @@
   margin-top: 0.5rem;
   min-height: 1.5rem;
 }
+
+.algebra-question {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  color: var(--text-primary);
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.algebra-input-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0.35rem;
+}
+
+.algebra-input {
+  width: 9rem;
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  text-align: center;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+}
+
+.algebra-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.algebra-hint {
+  min-height: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .algebra-question {
+    font-size: 1.05rem;
+  }
+
+  .algebra-input {
+    width: 7rem;
+  }
+}
