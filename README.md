@@ -94,6 +94,22 @@ npm run build
 
 Output goes to `dist/`.
 
+## Cloudflare Workers
+
+This is configured as a static-assets Worker in `wrangler.jsonc`:
+
+- Cloudflare uploads the Vite output from `dist/`.
+- The root URL `/` is served by `dist/index.html`.
+- Unknown paths fall back to `dist/index.html`, allowing React Router to handle
+  `/activity/:activityId` in the browser.
+
+Deploy it with:
+
+```bash
+npx wrangler login
+npm run deploy
+```
+
 ## Data
 
 Activities are defined in `src/data/problems.js` (mirrored in `_data/grades.yml`).
